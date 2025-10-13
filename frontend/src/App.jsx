@@ -19,11 +19,14 @@ const Home = ({ images }) => {
 const App = () => {
   const [images, setImages] = useState([]);
 
+  // Configurable API base for production (Vercel) or relative for dev
+  const API_BASE = import.meta.env.VITE_API_BASE || '';
+
   // Fetch images from backend on component mount
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const response = await fetch('/api/images');
+        const response = await fetch(`${API_BASE}/api/images`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -43,7 +46,7 @@ const App = () => {
 
   const handleAddImage = async (newImage) => {
     try {
-      const response = await fetch('/api/images', {
+      const response = await fetch(`${API_BASE}/api/images`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
