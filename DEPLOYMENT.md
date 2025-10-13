@@ -74,3 +74,19 @@ The project is now fully configured for deployment on Render.com. To deploy, you
 2. Connect the repository to a new "Blueprint" service on Render.
 3. Render will automatically detect `render.yaml` and deploy the application according to the defined steps.
 4. Set the `GEMINI_API_KEY` in the "Environment" tab of the service on Render.
+
+## 7. Deployment on Vercel (Frontend)
+
+- Project structure: static SPA in rontend built by Vite; backend runs separately (e.g., Render).
+- Config file: ercel.json builds rontend and serves dist with SPA rewrites.
+- Prerequisites:
+  - Deploy backend first (e.g., Render) and get its public URL.
+  - Set Vercel Environment Variable: VITE_API_BASE = your backend URL.
+- Steps:
+  1. Import repository into Vercel.
+  2. Vercel will use ercel.json (no need to change Root Directory).
+  3. In Project Settings ? Environment Variables, add VITE_API_BASE.
+  4. Deploy. Frontend will call ${VITE_API_BASE}/api/....
+- Notes:
+  - rontend/public/favicon.ico added to avoid browser 404s.
+  - If you want backend on Vercel, move routes to Serverless Functions and use a DB; writing to filesystem (like ackend/data/images.json) does not persist on Vercel.
