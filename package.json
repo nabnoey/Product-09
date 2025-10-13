@@ -1,6 +1,5 @@
 {
   "name": "product-root",
-  "build": "vite build",
   "private": true,
   "engines": {
     "node": "20.x"
