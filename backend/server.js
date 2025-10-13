@@ -82,15 +82,14 @@ app.post('/api/images', (req, res) => {
     res.status(500).json({ message: 'Error adding image' });
   }
 });
-// --- Static File Serving for Production ---
-// Check if the environment is production
-if (process.env.NODE_ENV === 'production') {
-  // Serve the static files from the React app's build directory
-  app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
-
-  // For any other request that doesn't start with /api, serve the React app's index.html file
+// --- Static File Serving (if build exists) ---
+// Serve the static files from the React app's build directory when available
+const FRONTEND_DIST = path.join(__dirname, '..', 'frontend', 'dist');
+if (fs.existsSync(FRONTEND_DIST)) {
+  app.use(express.static(FRONTEND_DIST));
+  // For any non-API route, serve index.html (SPA)
   app.get(/^(?!\/api).*/, (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'));
+    res.sendFile(path.join(FRONTEND_DIST, 'index.html'));
   });
 }
 
@@ -98,10 +97,7 @@ if (process.env.NODE_ENV === 'production') {
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-  if (process.env.NODE_ENV === 'production') {
-    console.log('Running in production mode.');
+  if (fs.existsSync(FRONTEND_DIST)) {
     console.log('Serving frontend assets from ../frontend/dist');
-  } else {
-    console.log('Running in development mode.');
   }
 });
