@@ -1,0 +1,26 @@
+# render.yaml
+# This file configures the services for deployment on Render.
+
+services:
+  # A web service for our Express backend
+  - type: web
+    name: my-fullstack-app
+    # Use the Node.js environment
+    env: node
+    # The region to deploy to
+    region: singapore
+    # The branch to deploy from
+    branch: main
+    # The command to build the service
+    buildCommand: "npm install && npm run build"
+    # The command to start the service
+    startCommand: "npm start"
+    # The directory where the service is located
+    rootDir: ./backend
+    # Environment variables
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # You should set GEMINI_API_KEY in the Render dashboard for security
+      # - key: GEMINI_API_KEY
+      #   sync: false
