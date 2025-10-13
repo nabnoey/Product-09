@@ -9,12 +9,14 @@
   "build": {
     "env": {
       "NODE_VERSION": "20",
-      "ROLLUP_DISABLE_NATIVE": "1"
+      "ROLLUP_DISABLE_NATIVE": "1",
+      "CSS_TRANSFORMER_WASM": "1"
     }
   },
   "env": {
     "VITE_API_BASE": "https://my-fullstack-app.onrender.com",
-    "ROLLUP_DISABLE_NATIVE": "1"
+    "ROLLUP_DISABLE_NATIVE": "1",
+    "CSS_TRANSFORMER_WASM": "1"
   },
   "routes": [
     { "src": "/[^.]+", "dest": "/index.html", "status": 200 }
