@@ -33,7 +33,6 @@ const readImages = () => {
 const writeImages = (images) => {
   fs.writeFileSync(IMAGES_FILE, JSON.stringify(images, null, 2), 'utf8');
 };
-
 // --- Security Middleware ---
 // Use Helmet to set various HTTP headers for security
 app.use(helmet());
@@ -83,7 +82,6 @@ app.post('/api/images', (req, res) => {
     res.status(500).json({ message: 'Error adding image' });
   }
 });
-
 // --- Static File Serving for Production ---
 // Check if the environment is production
 if (process.env.NODE_ENV === 'production') {
